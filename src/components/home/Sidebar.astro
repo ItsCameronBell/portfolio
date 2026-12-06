@@ -8,11 +8,10 @@ import { site, links } from '../../config';
     <p class="brand-role">{site.role}</p>
   </div>
 
-  <p class="sidebar-about">
-    I'm a software engineer at Moody's, developing financial software within the Economic Scenario Suite, supporting economic scenario analysis, stress testing and regulatory risk management.
-    
-    I primarily work with C# and TypeScript.
-  </p>
+  <div class="sidebar-about">
+    <p>I'm a software engineer at Moody's, developing financial software within the Economic Scenario Suite, supporting economic scenario analysis, stress testing and regulatory risk management.</p>
+    <p>I primarily work with C# and TypeScript.</p>
+  </div>
 
   <nav class="sidebar-links" aria-label="Elsewhere">
     {links.map((link) => {
@@ -76,6 +75,8 @@ import { site, links } from '../../config';
     line-height: 1.65;
     margin-bottom: 1.5rem;
   }
+
+  .sidebar-about p + p { margin-top: 0.75rem; }
 
   .sidebar-links {
     display: flex;
