@@ -41,10 +41,14 @@ import { site } from '../config';
 
   .home {
     font-family: var(--mono);
-    font-size: 0.72rem;
+    font-size: 0.7rem;
     color: var(--faint);
     margin-top: 2.5rem;
     transition: color 0.1s;
+  }
+
+  @media (pointer: coarse) {
+    .home { padding: 0.875rem; }
   }
 
   .home:hover {

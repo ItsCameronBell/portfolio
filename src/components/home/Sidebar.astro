@@ -37,7 +37,9 @@ import { site, links } from '../../config';
     position: sticky;
     top: 0;
     height: 100vh;
-    padding: 3rem 2rem 3rem 0;
+    /* The negative margin and padding leave room for the icons' focus ring inside the scroll box. */
+    margin-left: -0.25rem;
+    padding: 3rem 1.5rem 3rem 0.25rem;
     display: flex;
     flex-direction: column;
     border-right: 1px solid var(--border);
@@ -62,14 +64,14 @@ import { site, links } from '../../config';
 
   .brand-role {
     display: block;
-    font-size: 0.82rem;
+    font-size: 0.825rem;
     font-style: italic;
     color: var(--muted);
     line-height: 1.2;
   }
 
   .sidebar-about {
-    font-size: 0.82rem;
+    font-size: 0.825rem;
     color: var(--muted);
     line-height: 1.65;
     margin-bottom: 1.5rem;
@@ -93,8 +95,26 @@ import { site, links } from '../../config';
 
   .sidebar-links a:hover { color: var(--accent); }
 
+  @media (pointer: coarse) {
+    .sidebar {
+      margin-left: -0.875rem;
+      padding-left: 0.875rem;
+    }
+
+    .sidebar-links { gap: 1.75rem; }
+
+    .sidebar-links a {
+      padding: 0.875rem;
+      margin: -0.875rem;
+    }
   }
 
+  /* Too short to hold the column: let it scroll with the page so its foot stays reachable. */
+  @media (max-height: 30rem) {
+    .sidebar {
+      position: static;
+      height: auto;
+    }
   }
 
   /*
@@ -102,7 +122,7 @@ import { site, links } from '../../config';
    * flex items of the page's `.site` column. `.main { order: 1 }` in
    * index.astro keeps the content after them.
    */
-  @media (max-width: 640px) {
+  @media (max-width: 48rem) {
     .sidebar { display: contents; }
 
     .brand { padding-top: 2rem; }

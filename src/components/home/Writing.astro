@@ -23,6 +23,16 @@ const posts = await getSortedPosts();
 )}
 
 <style>
+  /* Marks the rows that go somewhere; the CV's plain titles look otherwise identical. */
+  #writing .entry-title {
+    text-decoration: underline;
+    text-decoration-color: var(--faint);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+
+  #writing a.entry:hover .entry-title { text-decoration-color: currentColor; }
+
   /*
    * A rule across the column between the CV and the writing. Its gap below
    * matches the section gap above it.

@@ -15,8 +15,8 @@
 
 .section-head {
   font-size: 0.875rem;
-  font-weight: 400;
-  color: var(--muted);
+  font-weight: 700;
+  color: var(--text);
   margin-bottom: 1rem;
 }
 
@@ -89,8 +89,17 @@ a.entry-detail:hover,
 a.entry-title:hover .entry-arrow,
 a.entry-detail:hover .entry-arrow { color: var(--accent); }
 
-/* Phone: no rail; the meta runs along one line above the entry. */
-@media (max-width: 640px) {
+@media (pointer: coarse) {
+  a.entry-title,
+  a.entry-detail {
+    position: relative;
+    padding-block: 0.75rem;
+    margin-block: -0.75rem;
+  }
+}
+
+/* Narrow: no rail; the meta runs along one line above the entry. */
+@media (max-width: 48rem) {
   .entry-list { gap: 1.1rem; }
 
   .entry {

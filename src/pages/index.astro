@@ -40,8 +40,8 @@ const jsonLd = JSON.stringify({
     margin: 0 auto;
     padding: 0 1.5rem;
     display: grid;
-    grid-template-columns: 12.5rem 1fr;
-    gap: 0 3.5rem;
+    grid-template-columns: 14rem 1fr;
+    gap: 0 3rem;
     min-height: 100vh;
   }
 
@@ -57,7 +57,7 @@ const jsonLd = JSON.stringify({
    * children join this flex column. `.main { order: 1 }` places it after
    * the sidebar's links (order 0).
    */
-  @media (max-width: 640px) {
+  @media (max-width: 48rem) {
     .site {
       display: flex;
       flex-direction: column;
