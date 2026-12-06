@@ -9,7 +9,8 @@ export async function getSortedPosts(): Promise<Post[]> {
 }
 
 export function formatMonthYear(date: Date): string {
-  return date.toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
+  // A bare frontmatter date is midnight UTC; formatting it locally can slip a day back.
+  return date.toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' });
 }
 
 export function formatFullDate(date: Date): string {
@@ -17,5 +18,6 @@ export function formatFullDate(date: Date): string {
     year: 'numeric',
     month: 'long',
     day: 'numeric',
+    timeZone: 'UTC',
   });
 }
