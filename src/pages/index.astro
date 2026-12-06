@@ -47,6 +47,11 @@ const jsonLd = JSON.stringify({
 
   .main { padding: 3rem 0 4rem; }
 
+  /* Between phone and wide desktop the margin is too thin for the theme button: keep text clear of it. */
+  @media (min-width: 48.01rem) and (max-width: 64.25rem) {
+    .main { padding-right: 2.5rem; }
+  }
+
   /*
    * Mobile: Sidebar.astro dissolves itself with `display: contents`, so its
    * children join this flex column. `.main { order: 1 }` slots between the

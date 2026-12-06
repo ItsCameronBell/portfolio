@@ -48,6 +48,22 @@
   --surface: #15120e;
 }
 
+/* Without JavaScript no theme is set: follow the system, and drop the button that cannot work. */
+html:not([data-theme]) .theme-toggle { display: none; }
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+    --bg:      #0f0f0f;
+    --text:    #ebebeb;
+    --muted:   #909090;
+    --faint:   #808080;
+    --accent:  #d97706;
+    --border:  #252525;
+    --surface: #1c1c1c;
+  }
+}
+
 /*
  * The background goes on html as well as body: html is the canvas browsers
  * paint past the page's edges (overscroll bounce, in-app browser gaps).
@@ -128,6 +144,17 @@ pre.astro-code span {
 /* github-light's #E36209 orange fails WCAG AA contrast on white */
 pre.astro-code span[style*="#E36209" i] {
   --shiki-light: #b45309 !important;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) pre.astro-code {
+    background-color: var(--shiki-dark-bg) !important;
+    color: var(--shiki-dark) !important;
+  }
+
+  :root:not([data-theme]) pre.astro-code span {
+    color: var(--shiki-dark) !important;
+  }
 }
 
 /*

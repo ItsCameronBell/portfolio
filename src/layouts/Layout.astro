@@ -74,10 +74,19 @@ const {
         }
         window.__setThemeChrome = setThemeChrome;
 
+        function savedTheme() {
+          if (window.__themeUnsaved) return window.__themeUnsaved;
+          try {
+            return localStorage.getItem('theme');
+          } catch (e) {
+            return null; // storage blocked
+          }
+        }
+
         function applyTheme() {
-          const saved = localStorage.getItem('theme');
+          const saved = savedTheme();
           const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-          const theme = saved ?? (prefersDark ? 'dark' : 'light');
+          const theme = Object.hasOwn(BACKGROUND, saved) ? saved : prefersDark ? 'dark' : 'light';
           document.documentElement.setAttribute('data-theme', theme);
           setThemeChrome(theme);
         }
