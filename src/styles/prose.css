@@ -102,6 +102,22 @@
   font-family: var(--mono);
 }
 
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 1.4rem;
+}
+
+.prose th,
+.prose td {
+  text-align: left;
+  padding: 0.4rem 0.75rem 0.4rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+/* Wrapper added by the script in Post.astro, so a wide table scrolls on its own. */
+.table-scroll { overflow-x: auto; }
+
 .prose figure { margin: 1.75rem 0; }
 
 .prose img {
@@ -118,4 +134,42 @@
   font-size: 0.7rem;
   color: var(--faint);
   text-align: center;
+}
+
+/* Copy button, added to each code block by the script in Post.astro. */
+.code-copy { position: relative; }
+
+.code-copy button {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  line-height: 1;
+  color: var(--muted);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  padding: 0.4rem 0.6rem;
+  cursor: pointer;
+}
+
+.code-copy button:hover { color: var(--accent); }
+
+/* With a mouse the button stays out of the way until the block is hovered or it has focus. */
+@media (hover: hover) {
+  .code-copy button { opacity: 0; }
+
+  .code-copy:hover button,
+  .code-copy button:focus-visible { opacity: 1; }
+}
+
+/* On touch it is always shown, so the code starts below it. */
+@media (hover: none) {
+  .code-copy button {
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+  }
+
+  .prose div.code-copy > pre.astro-code { padding-top: 3.75rem !important; }
 }

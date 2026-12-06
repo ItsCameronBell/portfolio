@@ -58,6 +58,61 @@ const jsonLd = JSON.stringify({
   </main>
 </Layout>
 
+<script>
+  function addCopyButtons() {
+    document.querySelectorAll<HTMLPreElement>('.prose pre.astro-code').forEach((pre) => {
+      if (pre.parentElement?.classList.contains('code-copy')) return;
+
+      // The button sits on a wrapper, so it holds still while long lines scroll.
+      const wrap = document.createElement('div');
+      wrap.className = 'code-copy';
+      pre.replaceWith(wrap);
+
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = 'copy';
+      button.setAttribute('aria-live', 'polite');
+
+      let reset: number | undefined;
+      button.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(pre.querySelector('code')?.textContent ?? '');
+          button.textContent = 'copied';
+        } catch {
+          button.textContent = 'failed';
+        }
+        window.clearTimeout(reset);
+        reset = window.setTimeout(() => (button.textContent = 'copy'), 2000);
+      });
+
+      wrap.append(pre, button);
+    });
+  }
+
+  function wrapTables() {
+    document.querySelectorAll<HTMLTableElement>('.prose table').forEach((table) => {
+      if (table.parentElement?.classList.contains('table-scroll')) return;
+
+      const wrap = document.createElement('div');
+      wrap.className = 'table-scroll';
+      table.replaceWith(wrap);
+      wrap.append(table);
+
+      // Only a table that actually scrolls needs to be reachable from the keyboard.
+      if (wrap.scrollWidth > wrap.clientWidth) {
+        wrap.tabIndex = 0;
+        wrap.setAttribute('role', 'region');
+        wrap.setAttribute('aria-label', 'Table');
+      }
+    });
+  }
+
+  document.addEventListener('astro:page-load', () => {
+    addCopyButtons();
+    wrapTables();
+  });
+</script>
+
 <style>
   .post-head {
     padding-bottom: 2rem;
