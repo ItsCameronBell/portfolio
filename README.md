@@ -5,7 +5,7 @@ Personal site and writing, built with [Astro](https://astro.build).
 ## Stack
 
 - Astro 7 (static output, view transitions)
-- Content collections for posts (`src/content/posts`) and projects (`src/content/projects`)
+- Content collections for posts, experience and education (`src/content`)
 - MDX, RSS, sitemap
 
 ## Commands
@@ -24,7 +24,8 @@ Personal site and writing, built with [Astro](https://astro.build).
 src/
 ├── content/
 │   ├── posts/       # blog posts (md/mdx)
-│   └── projects/    # project cards (md)
+│   ├── experience/  # roles (md)
+│   └── education/   # degrees (md)
 ├── components/
 ├── layouts/
 ├── pages/
@@ -34,7 +35,7 @@ src/
 ## Note
 
 I'm not a frontend/design person, so the UI and styling here were built with
-[Claude](https://claude.ai). All the writing and project content is my own.
+[Claude](https://claude.ai). All the writing and content is my own.
 
 ## Licence
 
