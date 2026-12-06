@@ -34,6 +34,9 @@ const { lang, code, filename } = Astro.props;
   }
 
   .codeblock-header {
+    /* Posts style every figcaption as an image caption; undo that here. */
+    margin: 0;
+    text-align: left;
     font-family: var(--mono);
     font-size: 0.7rem;
     color: var(--muted);
@@ -47,7 +50,7 @@ const { lang, code, filename } = Astro.props;
     border-radius: 0 !important;
     border: none;
     padding: 1.25rem 1.5rem !important;
-    font-size: 0.82rem;
+    font-size: 0.825rem;
     line-height: 1.65;
   }
 </style>

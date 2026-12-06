@@ -1,7 +1,7 @@
 /* Shared long-form page chrome and body typography for posts. */
 
 .page-wrap {
-  max-width: 40rem;
+  max-width: 38rem;
   margin: 0 auto;
   padding: 0 1.5rem 6rem;
 }
@@ -11,16 +11,25 @@
   justify-content: space-between;
   align-items: center;
   font-family: var(--mono);
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   color: var(--faint);
   padding: 2.5rem 0 2rem;
 }
 
 .page-nav a:hover { color: var(--text); }
 
+@media (pointer: coarse) {
+  .page-nav a {
+    padding-block: 0.875rem;
+    margin-block: -0.875rem;
+  }
+}
+
 .prose {
   font-size: 1.0625rem;
   line-height: 1.75;
+  /* A long identifier wraps instead of widening the page. */
+  overflow-wrap: break-word;
 }
 
 .prose p {
@@ -30,14 +39,16 @@
 
 .prose h2 {
   font-size: 1.15em;
-  font-weight: 600;
+  font-weight: 700;
+  line-height: 1.35;
   margin: 2.5rem 0 0.75rem;
   letter-spacing: -0.01em;
 }
 
 .prose h3 {
   font-size: 1em;
-  font-weight: 600;
+  font-weight: 700;
+  line-height: 1.35;
   margin: 2rem 0 0.6rem;
 }
 
@@ -47,7 +58,7 @@
   text-underline-offset: 2px;
 }
 
-.prose a:hover { opacity: 0.8; }
+.prose a:hover { text-decoration-thickness: 2px; }
 
 .prose ul,
 .prose ol {
@@ -86,7 +97,7 @@
   overflow-x: auto;
   margin: 1.75rem 0;
   padding: 1.25rem 1.5rem !important;
-  font-size: 0.82rem;
+  font-size: 0.825rem;
   line-height: 1.65;
   font-family: var(--mono);
 }
