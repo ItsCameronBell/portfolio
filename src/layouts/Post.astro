@@ -55,6 +55,11 @@ const jsonLd = JSON.stringify({
     <article class="prose">
       <slot />
     </article>
+    {/* Mirrors the content licence in README.md. */}
+    <footer class="post-licence">
+      © {date.getUTCFullYear()} {site.name}. Licensed under{' '}
+      <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" rel="license noopener noreferrer" target="_blank">CC BY-NC-ND 4.0</a>.
+    </footer>
   </main>
 </Layout>
 
@@ -114,6 +119,19 @@ const jsonLd = JSON.stringify({
 </script>
 
 <style>
+  .post-licence {
+    margin-top: 3rem;
+    font-size: 0.825rem;
+    color: var(--faint);
+  }
+
+  .post-licence a {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .post-licence a:hover { color: var(--accent); }
+
   .post-head {
     padding-bottom: 2rem;
     border-bottom: 1px solid var(--border);
