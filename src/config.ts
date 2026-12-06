@@ -6,6 +6,7 @@ export interface SocialLink {
 export const site = {
   name: 'Cameron Bell',
   role: 'Software Engineer',
+  description: "Software engineer at Moody's, working with C# and TypeScript.",
 } as const;
 
 /*

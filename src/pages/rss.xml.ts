@@ -12,7 +12,7 @@ export async function GET(context: APIContext) {
 
   return rss({
     title: site.name,
-    description: 'Writing on software engineering, systems, and craft.',
+    description: site.description,
     site: context.site,
     xmlns: { atom: 'http://www.w3.org/2005/Atom' },
     customData: `<atom:link href="${new URL('rss.xml', context.site).href}" rel="self" type="application/rss+xml"/>`,
