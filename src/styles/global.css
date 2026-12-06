@@ -37,6 +37,17 @@
   --surface: #efe6d3;
 }
 
+[data-theme="night"] {
+  color-scheme: dark;
+  --bg:      #0c0a08;
+  --text:    #b8ad9c;
+  --muted:   #90867a;
+  --faint:   #827970;
+  --accent:  #bd6a10;
+  --border:  #231e18;
+  --surface: #15120e;
+}
+
 /*
  * The background goes on html as well as body: html is the canvas browsers
  * paint past the page's edges (overscroll bounce, in-app browser gaps).
@@ -96,13 +107,22 @@ pre.astro-code span {
   color: var(--shiki-light) !important;
 }
 
-[data-theme="dark"] pre.astro-code {
+:is([data-theme="dark"], [data-theme="night"]) pre.astro-code {
   background-color: var(--shiki-dark-bg) !important;
   color: var(--shiki-dark) !important;
 }
 
-[data-theme="dark"] pre.astro-code span {
+:is([data-theme="dark"], [data-theme="night"]) pre.astro-code span {
   color: var(--shiki-dark) !important;
+}
+
+/* github-dark is lit for a brighter page: sit it on the night surface and dim it */
+[data-theme="night"] pre.astro-code {
+  background-color: var(--surface) !important;
+}
+
+[data-theme="night"] pre.astro-code .line {
+  filter: brightness(0.8);
 }
 
 /* github-light's #E36209 orange fails WCAG AA contrast on white */

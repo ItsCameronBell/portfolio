@@ -7,11 +7,12 @@
     }
   }
 
-  const THEMES = ['light', 'dark', 'paper'] as const;
+  const THEMES = ['light', 'paper', 'dark', 'night'] as const;
   const FILLS: Record<(typeof THEMES)[number], string> = {
     light: 'left',
+    paper: 'top',
     dark: 'right',
-    paper: 'bottom',
+    night: 'bottom',
   };
 
   const btn = document.querySelector<HTMLButtonElement>('.theme-toggle');
@@ -86,6 +87,13 @@
     content: '';
     position: absolute;
     background: currentColor;
+  }
+
+  .theme-toggle .glyph[data-fill='top']::after {
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 50%;
   }
 
   .theme-toggle .glyph[data-fill='right']::after {

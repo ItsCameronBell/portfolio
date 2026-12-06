@@ -39,7 +39,7 @@ capture with `Page.captureScreenshot`.
 Gotchas:
 - Headless Chrome inherits macOS dark mode → the site's theme script starts
   dark. Force a theme with `document.documentElement.setAttribute('data-theme',
-  'light' | 'dark' | 'paper')`.
+  'light' | 'paper' | 'dark' | 'night')`.
 - Give `Page.navigate` ~1.5s to settle (view transitions + `astro:page-load`
   scripts).
 - Hover-only UI: dispatch real `mouseMoved` events; `:hover` state doesn't
@@ -52,4 +52,4 @@ Gotchas:
 - Writing rows: whole row links to the post; dates sit in the shared rail.
 - CV: linked employers and university show a `↗`; the current role's length
   is recounted in the browser (fake `Date` to check it moves).
-- All three themes; `--faint` text must never sit on `--surface`.
+- All four themes; `--faint` text must never sit on `--surface`.
