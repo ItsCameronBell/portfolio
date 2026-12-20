@@ -125,8 +125,13 @@ pre:focus-visible,
   transform: none;
 }
 
+/*
+ * --code-bg carries each theme's block colour, so the scroll cue in prose.css
+ * can paint the same colour over its shadows.
+ */
 pre.astro-code {
-  background-color: var(--shiki-light-bg) !important;
+  --code-bg: var(--shiki-light-bg);
+  background-color: var(--code-bg) !important;
   color: var(--shiki-light) !important;
 }
 
@@ -135,7 +140,8 @@ pre.astro-code span {
 }
 
 :is([data-theme="dark"], [data-theme="night"]) pre.astro-code {
-  background-color: var(--shiki-dark-bg) !important;
+  --code-bg: var(--shiki-dark-bg);
+  background-color: var(--code-bg) !important;
   color: var(--shiki-dark) !important;
 }
 
@@ -145,7 +151,8 @@ pre.astro-code span {
 
 /* github-dark is lit for a brighter page: sit it on the night surface and dim it */
 [data-theme="night"] pre.astro-code {
-  background-color: var(--surface) !important;
+  --code-bg: var(--surface);
+  background-color: var(--code-bg) !important;
 }
 
 [data-theme="night"] pre.astro-code .line {
@@ -159,7 +166,8 @@ pre.astro-code span[style*="#E36209" i] {
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) pre.astro-code {
-    background-color: var(--shiki-dark-bg) !important;
+    --code-bg: var(--shiki-dark-bg);
+    background-color: var(--code-bg) !important;
     color: var(--shiki-dark) !important;
   }
 
