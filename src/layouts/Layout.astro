@@ -1,6 +1,5 @@
 ---
 import '../styles/global.css';
-import { ClientRouter } from 'astro:transitions';
 import ThemeToggle from '../components/ThemeToggle.astro';
 import { site } from '../config';
 
@@ -54,7 +53,6 @@ const shareImage = new URL('/og.png', Astro.site).href;
     -->
     <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#0f0f0f" media="(prefers-color-scheme: dark)" />
-    <ClientRouter />
     <script is:inline>
       (function () {
         var FAVICON_FILL = { light: '#141414', dark: '#f2f2f2', paper: '#f6f1e6', night: '#b8ad9c' };
@@ -98,10 +96,6 @@ const shareImage = new URL('/og.png', Astro.site).href;
         }
 
         applyTheme();
-        if (!window.__themeSwapBound) {
-          window.__themeSwapBound = true;
-          document.addEventListener('astro:after-swap', applyTheme);
-        }
       })();
     </script>
     <slot name="head" />

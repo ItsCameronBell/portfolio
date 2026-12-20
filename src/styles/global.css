@@ -170,10 +170,14 @@ pre.astro-code span[style*="--shiki-dark:#6A737D" i] {
 }
 
 /*
- * ClientRouter cross-fades the whole document, so mid-navigation the outgoing
- * page is painted over the incoming one and its text ghosts through the new
- * header. Drop the old page immediately and fade only the new one in.
+ * Native cross-document view transition: a short fade between pages, with no
+ * JS. Browsers without support just navigate normally. The old page is dropped
+ * at once so its text doesn't ghost through the new header mid-fade.
  */
+@view-transition {
+  navigation: auto;
+}
+
 ::view-transition-old(root) {
   animation: none;
   opacity: 0;
@@ -188,14 +192,15 @@ pre.astro-code span[style*="--shiki-dark:#6A737D" i] {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     transition: none !important;
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
-  }
-
-  /* The universal selector above does not reach view-transition pseudos. */
-  ::view-transition-new(root) {
-    animation: none;
   }
 }

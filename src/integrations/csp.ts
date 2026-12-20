@@ -7,10 +7,8 @@ import type { AstroIntegration } from 'astro';
 /**
  * Adds a Content-Security-Policy <meta> tag to every built page.
  *
- * Astro's own `security.csp` doesn't support <ClientRouter /> or Shiki, so this
- * hashes the inline scripts and styles after the build instead. Every page gets
- * the same union of hashes: the router keeps the first page's policy active
- * after a soft navigation, so per-page hashes would block the next page's scripts.
+ * Astro's own `security.csp` doesn't support Shiki, so this hashes each page's
+ * inline scripts and styles after the build instead.
  *
  * Header-only directives (frame-ancestors, etc.) can't go in a <meta>; set those
  * in Cloudflare.
@@ -39,35 +37,34 @@ export default function csp(): AstroIntegration {
         const files = await htmlFiles(fileURLToPath(dir));
         const pages = await Promise.all(files.map(async (file) => [file, await readFile(file, 'utf8')] as const));
 
-        const scripts = new Set<string>();
-        const styles = new Set<string>();
-        for (const [, html] of pages) {
-          for (const [, attrs, code] of html.matchAll(INLINE_SCRIPT)) {
-            // Data blocks such as JSON-LD never execute, so they need no hash.
-            if (/\stype="(?!module")/.test(attrs)) continue;
-            scripts.add(hash(code));
-          }
-          for (const [, code] of html.matchAll(INLINE_STYLE)) styles.add(hash(code));
-        }
-
-        const policy = [
-          "default-src 'self'",
-          `script-src 'self' ${[...scripts].sort().join(' ')}`,
-          `style-src 'self' ${[...styles].sort().join(' ')}`,
-          // Shiki colours code with inline style="" attributes. These can't carry a hash.
-          "style-src-attr 'unsafe-inline'",
-          "img-src 'self' data:",
-          "connect-src 'self'",
-          "object-src 'none'",
-          "base-uri 'none'",
-          "form-action 'none'",
-          'upgrade-insecure-requests',
-        ].join('; ');
-        const meta = `<meta http-equiv="content-security-policy" content="${policy}">`;
-
         await Promise.all(
           pages.map(([file, html]) => {
             if (!html.includes('<meta charset="UTF-8">')) throw new Error(`csp: no charset meta in ${file}`);
+
+            const scripts: string[] = [];
+            const styles: string[] = [];
+            for (const [, attrs, code] of html.matchAll(INLINE_SCRIPT)) {
+              // Data blocks such as JSON-LD never execute, so they need no hash.
+              if (/\stype="(?!module")/.test(attrs)) continue;
+              scripts.push(hash(code));
+            }
+            for (const [, code] of html.matchAll(INLINE_STYLE)) styles.push(hash(code));
+
+            const policy = [
+              "default-src 'self'",
+              `script-src 'self' ${scripts.join(' ')}`,
+              `style-src 'self' ${styles.join(' ')}`,
+              // Shiki colours code with inline style="" attributes. These can't carry a hash.
+              "style-src-attr 'unsafe-inline'",
+              "img-src 'self' data:",
+              "connect-src 'self'",
+              "object-src 'none'",
+              "base-uri 'none'",
+              "form-action 'none'",
+              'upgrade-insecure-requests',
+            ].join('; ');
+            const meta = `<meta http-equiv="content-security-policy" content="${policy}">`;
+
             return writeFile(file, html.replace('<meta charset="UTF-8">', `<meta charset="UTF-8">${meta}`));
           }),
         );

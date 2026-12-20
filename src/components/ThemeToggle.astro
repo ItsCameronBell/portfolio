@@ -1,4 +1,4 @@
-<button class="theme-toggle" aria-label="Toggle theme" transition:persist><span class="glyph" data-fill="left"></span></button>
+<button class="theme-toggle" aria-label="Toggle theme"><span class="glyph" data-fill="left"></span></button>
 
 <script>
   declare global {
@@ -38,8 +38,6 @@
   }
 
   reflectCurrent();
-  // The button persists across navigations, while the theme is re-read on each one.
-  document.addEventListener('astro:after-swap', reflectCurrent);
 
   btn?.addEventListener('click', () => {
     const current = document.documentElement.getAttribute('data-theme') ?? 'light';

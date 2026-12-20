@@ -112,10 +112,8 @@ const jsonLd = JSON.stringify({
     });
   }
 
-  document.addEventListener('astro:page-load', () => {
-    addCopyButtons();
-    wrapTables();
-  });
+  addCopyButtons();
+  wrapTables();
 </script>
 
 <style>
