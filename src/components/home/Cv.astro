@@ -1,6 +1,5 @@
 ---
 import { getSortedExperience, getSortedEducation, formatRange } from '../../lib/cv';
-import { tenureMonths, formatTenure } from '../../lib/tenure';
 
 const experience = await getSortedExperience();
 const education = await getSortedEducation();
@@ -13,13 +12,7 @@ const education = await getSortedEducation();
     <div class="entry-list">
       {experience.map((exp) => (
         <div class="entry">
-          <div class="entry-meta">
-            <span>{formatRange(exp.data.start, exp.data.end)}</span>
-            {/* A current role carries its start so the browser can recount it; see the script below. */}
-            <span class="cv-tenure" data-start={exp.data.end ? undefined : exp.data.start}>
-              {formatTenure(tenureMonths(exp.data.start, exp.data.end))}
-            </span>
-          </div>
+          <span class="entry-meta">{formatRange(exp.data.start, exp.data.end)}</span>
           <div>
             {exp.data.url ? (
               <a class="entry-title" href={exp.data.url} target="_blank" rel="noopener noreferrer">
@@ -73,19 +66,3 @@ const education = await getSortedEducation();
     color: var(--faint);
   }
 </style>
-
-<script>
-  import { tenureMonths, formatTenure } from '../../lib/tenure';
-
-  /*
-   * The site only rebuilds on push, so a current role's build-time length
-   * would drift. Recount it against today's month on each visit.
-   */
-  function refreshTenure() {
-    document.querySelectorAll<HTMLElement>('.cv-tenure[data-start]').forEach((el) => {
-      el.textContent = formatTenure(tenureMonths(el.dataset.start!));
-    });
-  }
-
-  refreshTenure();
-</script>

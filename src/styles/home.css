@@ -21,9 +21,9 @@
 }
 
 /*
- * One entry shape for every list on the page: meta in the rail (a date, and
- * under it a length where there is one), then a title line over a detail
- * line. Same spacing, no rules, so no section reads differently from another.
+ * One entry shape for every list on the page: a date in the rail, then a
+ * title line over a detail line. Same spacing, no rules, so no section reads
+ * differently from another.
  */
 .entry-list {
   display: flex;
