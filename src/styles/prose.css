@@ -7,9 +7,6 @@
 }
 
 .page-nav {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
   font-family: var(--mono);
   font-size: 0.7rem;
   color: var(--faint);

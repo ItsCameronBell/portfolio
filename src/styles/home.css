@@ -39,20 +39,15 @@
 }
 
 /*
- * Meta lines take the line boxes of the lines they sit beside: the first the
- * title's (1rem × 1.4), the second the detail's (0.825rem × 1.5).
+ * The date takes the line box of the title it sits beside (1rem × 1.4).
  */
 .entry-meta {
-  display: flex;
-  flex-direction: column;
   font-family: var(--mono);
   font-size: 0.7rem;
   line-height: 1.4rem;
   color: var(--faint);
   white-space: nowrap;
 }
-
-.entry-meta > * + * { line-height: 1.2375rem; }
 
 .entry-title {
   display: block;
@@ -107,13 +102,5 @@ a.entry-detail:hover .entry-arrow { color: var(--accent); }
     gap: 0.1rem 0;
   }
 
-  .entry-meta,
-  .entry-meta > * + * {
-    line-height: 1.4;
-  }
-
-  .entry-meta {
-    flex-direction: row;
-    gap: 0 1rem;
-  }
+  .entry-meta { line-height: 1.4; }
 }

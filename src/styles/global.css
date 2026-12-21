@@ -131,28 +131,28 @@ pre:focus-visible,
  */
 pre.astro-code {
   --code-bg: var(--shiki-light-bg);
-  background-color: var(--code-bg) !important;
-  color: var(--shiki-light) !important;
+  background-color: var(--code-bg);
+  color: var(--shiki-light);
 }
 
 pre.astro-code span {
-  color: var(--shiki-light) !important;
+  color: var(--shiki-light);
 }
 
 :is([data-theme="dark"], [data-theme="night"]) pre.astro-code {
   --code-bg: var(--shiki-dark-bg);
-  background-color: var(--code-bg) !important;
-  color: var(--shiki-dark) !important;
+  background-color: var(--code-bg);
+  color: var(--shiki-dark);
 }
 
 :is([data-theme="dark"], [data-theme="night"]) pre.astro-code span {
-  color: var(--shiki-dark) !important;
+  color: var(--shiki-dark);
 }
 
 /* github-dark is lit for a brighter page: sit it on the night surface and dim it */
 [data-theme="night"] pre.astro-code {
   --code-bg: var(--surface);
-  background-color: var(--code-bg) !important;
+  background-color: var(--code-bg);
 }
 
 [data-theme="night"] pre.astro-code .line {
@@ -167,12 +167,12 @@ pre.astro-code span[style*="#E36209" i] {
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) pre.astro-code {
     --code-bg: var(--shiki-dark-bg);
-    background-color: var(--code-bg) !important;
-    color: var(--shiki-dark) !important;
+    background-color: var(--code-bg);
+    color: var(--shiki-dark);
   }
 
   :root:not([data-theme]) pre.astro-code span {
-    color: var(--shiki-dark) !important;
+    color: var(--shiki-dark);
   }
 }
 
@@ -207,12 +207,8 @@ pre.astro-code span[style*="--shiki-dark:#6A737D" i] {
   @view-transition {
     navigation: none;
   }
-}
 
-@media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     transition: none !important;
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
   }
 }
