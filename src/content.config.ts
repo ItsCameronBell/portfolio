@@ -1,5 +1,5 @@
 import { defineCollection } from 'astro:content';
-import { z } from 'zod';
+import { z } from 'astro/zod';
 import { glob } from 'astro/loaders';
 
 const posts = defineCollection({
@@ -34,11 +34,6 @@ const experience = defineCollection({
       .array(
         z.object({
           title: z.string(),
-          // Only worth setting when a role covers part of the company's span.
-          start: month.optional(),
-          end: month.optional(),
-          // Not shown on the site since the pay table went; kept so it can return.
-          salary: z.string().optional(),
         }),
       )
       .default([]),
