@@ -5,64 +5,24 @@
 }
 
 :root {
-  --bg:      #ffffff;
-  --text:    #111111;
-  --muted:   #555555;
-  --faint:   #767676;
-  --accent:  #b45309;
-  --border:  #e2e2e2;
-  --surface: #f4f4f4;
+  /* Follows the system until the toggle sets data-theme on <html>. */
+  color-scheme: light dark;
+  --bg:      light-dark(#ffffff, #0f0f0f);
+  --text:    light-dark(#111111, #ebebeb);
+  --muted:   light-dark(#555555, #909090);
+  --faint:   light-dark(#767676, #808080);
+  --accent:  light-dark(#b45309, #d97706);
+  --border:  light-dark(#e2e2e2, #252525);
+  --surface: light-dark(#f4f4f4, #1c1c1c);
   --font:    Georgia, 'Times New Roman', serif;
   --mono:    'SF Mono', 'Fira Code', 'Cascadia Code', Consolas, monospace;
 }
 
-[data-theme="dark"] {
-  color-scheme: dark;
-  --bg:      #0f0f0f;
-  --text:    #ebebeb;
-  --muted:   #909090;
-  --faint:   #808080;
-  --accent:  #d97706;
-  --border:  #252525;
-  --surface: #1c1c1c;
-}
-
-[data-theme="paper"] {
-  --bg:      #f6f1e6;
-  --text:    #2b2620;
-  --muted:   #6b6155;
-  --faint:   #6f665a;
-  --accent:  #a84d07;
-  --border:  #e5dcc8;
-  --surface: #efe6d3;
-}
-
-[data-theme="night"] {
-  color-scheme: dark;
-  --bg:      #0c0a08;
-  --text:    #b8ad9c;
-  --muted:   #90867a;
-  --faint:   #827970;
-  --accent:  #bd6a10;
-  --border:  #231e18;
-  --surface: #15120e;
-}
+[data-theme="light"] { color-scheme: light; }
+[data-theme="dark"]  { color-scheme: dark; }
 
 /* Without JavaScript no theme is set: follow the system, and drop the button that cannot work. */
 html:not([data-theme]) .theme-toggle { display: none; }
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme]) {
-    color-scheme: dark;
-    --bg:      #0f0f0f;
-    --text:    #ebebeb;
-    --muted:   #909090;
-    --faint:   #808080;
-    --accent:  #d97706;
-    --border:  #252525;
-    --surface: #1c1c1c;
-  }
-}
 
 /*
  * The background goes on html as well as body: html is the canvas browsers
@@ -70,7 +30,6 @@ html:not([data-theme]) .theme-toggle { display: none; }
  */
 html {
   background: var(--bg);
-  color-scheme: light;
   -webkit-tap-highlight-color: transparent;
 }
 
@@ -125,38 +84,30 @@ pre:focus-visible,
   transform: none;
 }
 
+/* Text for screen readers only. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 /*
- * --code-bg carries each theme's block colour, so the scroll cue in prose.css
- * can paint the same colour over its shadows.
+ * Code blocks follow the page theme. Shiki is run with both themes and emits
+ * each colour as a --shiki-light / --shiki-dark pair for these rules to pick.
+ * --code-bg carries the block colour so the scroll cue in prose.css can paint
+ * the same colour over its shadows.
  */
 pre.astro-code {
-  --code-bg: var(--shiki-light-bg);
+  --code-bg: light-dark(var(--shiki-light-bg), var(--shiki-dark-bg));
   background-color: var(--code-bg);
-  color: var(--shiki-light);
+  color: light-dark(var(--shiki-light), var(--shiki-dark));
 }
 
 pre.astro-code span {
-  color: var(--shiki-light);
-}
-
-:is([data-theme="dark"], [data-theme="night"]) pre.astro-code {
-  --code-bg: var(--shiki-dark-bg);
-  background-color: var(--code-bg);
-  color: var(--shiki-dark);
-}
-
-:is([data-theme="dark"], [data-theme="night"]) pre.astro-code span {
-  color: var(--shiki-dark);
-}
-
-/* github-dark is lit for a brighter page: sit it on the night surface and dim it */
-[data-theme="night"] pre.astro-code {
-  --code-bg: var(--surface);
-  background-color: var(--code-bg);
-}
-
-[data-theme="night"] pre.astro-code .line {
-  filter: brightness(0.8);
+  color: light-dark(var(--shiki-light), var(--shiki-dark));
 }
 
 /* github-light's #E36209 orange fails WCAG AA contrast on white */
@@ -164,19 +115,7 @@ pre.astro-code span[style*="#E36209" i] {
   --shiki-light: #b45309 !important;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme]) pre.astro-code {
-    --code-bg: var(--shiki-dark-bg);
-    background-color: var(--code-bg);
-    color: var(--shiki-dark);
-  }
-
-  :root:not([data-theme]) pre.astro-code span {
-    color: var(--shiki-dark);
-  }
-}
-
-/* The shared github comment grey is too faint on both dark surfaces, more so once night dims it. */
+/* The shared github comment grey is too faint on the dark surface. */
 pre.astro-code span[style*="--shiki-dark:#6A737D" i] {
   --shiki-dark: #9ca4ad !important;
 }
@@ -201,6 +140,15 @@ pre.astro-code span[style*="--shiki-dark:#6A737D" i] {
 
 @keyframes page-in {
   from { opacity: 0; }
+}
+
+/* Print on white paper whatever the theme, without the controls. */
+@media print {
+  :root,
+  :root[data-theme] { color-scheme: light; }
+
+  .skip-link,
+  .code-copy button { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {

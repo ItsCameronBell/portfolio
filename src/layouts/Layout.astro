@@ -8,6 +8,11 @@ interface Props {
   description?: string;
   canonicalUrl?: string;
   ogType?: 'website' | 'article';
+  /** Set false on pages with no address of their own, such as the 404. */
+  canonical?: boolean;
+  /** Path or URL of a page-specific share image. Defaults to /og.png. */
+  image?: string;
+  imageAlt?: string;
 }
 
 const {
@@ -15,9 +20,13 @@ const {
   description = site.description,
   canonicalUrl = Astro.url.href,
   ogType = 'website',
+  canonical = true,
+  image,
+  imageAlt,
 } = Astro.props;
 
-const shareImage = new URL('/og.png', Astro.site).href;
+const shareImage = new URL(image ?? '/og.png', Astro.site).href;
+const shareImageAlt = imageAlt ?? `${site.name}, ${site.role}`;
 ---
 
 <!doctype html>
@@ -31,18 +40,19 @@ const shareImage = new URL('/og.png', Astro.site).href;
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonicalUrl} />
+    {canonical && <link rel="canonical" href={canonicalUrl} />}
     <link rel="alternate" type="application/rss+xml" title={site.name} href="/rss.xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <meta property="og:type" content={ogType} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonicalUrl} />
+    {canonical && <meta property="og:url" content={canonicalUrl} />}
     <meta property="og:site_name" content={site.name} />
     <meta property="og:image" content={shareImage} />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content={`${site.name}, ${site.role}`} />
+    {/* The size is known only for the default card. */}
+    {!image && <meta property="og:image:width" content="1200" />}
+    {!image && <meta property="og:image:height" content="630" />}
+    <meta property="og:image:alt" content={shareImageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
@@ -55,15 +65,13 @@ const shareImage = new URL('/og.png', Astro.site).href;
     <meta name="theme-color" content="#0f0f0f" media="(prefers-color-scheme: dark)" />
     <script is:inline>
       (function () {
-        var FAVICON_FILL = { light: '#141414', dark: '#f2f2f2', paper: '#f6f1e6', night: '#b8ad9c' };
+        var FAVICON_FILL = { light: '#141414', dark: '#f2f2f2' };
         // Keep in step with --bg in global.css.
-        var BACKGROUND = { light: '#ffffff', dark: '#0f0f0f', paper: '#f6f1e6', night: '#0c0a08' };
-        var PAPER_RING = '<circle cx="16" cy="16" r="13" fill="none" stroke="#b7a679" stroke-width="1.25"/>';
+        var BACKGROUND = { light: '#ffffff', dark: '#0f0f0f' };
+        var system = window.matchMedia('(prefers-color-scheme: dark)');
 
         function faviconHref(theme) {
-          var fill = FAVICON_FILL[theme] || FAVICON_FILL.light;
-          var ring = theme === 'paper' ? PAPER_RING : '';
-          var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><circle cx="16" cy="16" r="13" fill="' + fill + '"/>' + ring + '</svg>';
+          var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><circle cx="16" cy="16" r="13" fill="' + FAVICON_FILL[theme] + '"/></svg>';
           return 'data:image/svg+xml,' + encodeURIComponent(svg);
         }
 
@@ -71,31 +79,32 @@ const shareImage = new URL('/og.png', Astro.site).href;
         function setThemeChrome(theme) {
           var link = document.querySelector('link[rel="icon"][type="image/svg+xml"]');
           if (link) link.href = faviconHref(theme);
-          var bg = BACKGROUND[theme] || BACKGROUND.light;
           document.querySelectorAll('meta[name="theme-color"]').forEach(function (meta) {
-            meta.setAttribute('content', bg);
+            meta.setAttribute('content', BACKGROUND[theme]);
           });
         }
         window.__setThemeChrome = setThemeChrome;
 
         function savedTheme() {
-          if (window.__themeUnsaved) return window.__themeUnsaved;
           try {
-            return localStorage.getItem('theme');
+            var saved = localStorage.getItem('theme');
+            return Object.hasOwn(BACKGROUND, saved) ? saved : null;
           } catch (e) {
             return null; // storage blocked
           }
         }
 
         function applyTheme() {
-          const saved = savedTheme();
-          const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-          const theme = Object.hasOwn(BACKGROUND, saved) ? saved : prefersDark ? 'dark' : 'light';
+          var theme = savedTheme() || (system.matches ? 'dark' : 'light');
           document.documentElement.setAttribute('data-theme', theme);
           setThemeChrome(theme);
         }
 
         applyTheme();
+        // With no saved choice the page keeps following the system while it is open.
+        system.addEventListener('change', function () {
+          if (!savedTheme()) applyTheme();
+        });
       })();
     </script>
     <slot name="head" />

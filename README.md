@@ -6,7 +6,9 @@ Personal site and writing, built with [Astro](https://astro.build).
 
 - Astro 7 (static output, native view transitions)
 - Content collections for posts, experience and education (`src/content`)
-- MDX, RSS, sitemap
+- MDX, RSS, sitemap, Shiki code highlighting
+- Light and dark themes, following the system until the toggle is used
+- A build step (`src/integrations/csp.ts`) that adds a hash-based Content-Security-Policy to every page
 
 ## Commands
 
@@ -16,7 +18,7 @@ Personal site and writing, built with [Astro](https://astro.build).
 | `npm run dev`           | Start local dev server at `localhost:4321`  |
 | `npm run build`         | Build to `./dist/`                          |
 | `npm run preview`       | Preview the production build locally        |
-| `npm run astro check`   | Type-check the project                      |
+| `npm run check`         | Type-check the project                      |
 
 ## Structure
 
@@ -27,9 +29,12 @@ src/
 │   ├── experience/  # roles (md)
 │   └── education/   # degrees (md)
 ├── components/
+├── integrations/    # build-time CSP step
 ├── layouts/
+├── lib/             # date formatting, sorting
 ├── pages/
-└── styles/
+├── styles/
+└── config.ts        # name, bio and links
 ```
 
 ## Note

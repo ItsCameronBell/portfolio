@@ -45,6 +45,14 @@ import { site, links } from '../../config';
     overflow-y: auto;
   }
 
+  @media print {
+    .sidebar {
+      position: static;
+      height: auto;
+      border-right: none;
+    }
+  }
+
   .brand {
     margin-bottom: 1rem;
     flex-shrink: 0;

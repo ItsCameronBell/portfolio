@@ -3,7 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import { site } from '../config';
 ---
 
-<Layout title={`Page not found — ${site.name}`} description="Page not found.">
+<Layout title={`Page not found — ${site.name}`} description="Page not found." canonical={false}>
   <Fragment slot="head">
     <meta name="robots" content="noindex" />
   </Fragment>

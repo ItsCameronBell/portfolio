@@ -42,6 +42,11 @@
   letter-spacing: -0.01em;
 }
 
+/* A link to #section lands with the heading clear of the top edge. */
+.prose h2,
+.prose h3,
+.refs-head { scroll-margin-top: 1.5rem; }
+
 .prose h3 {
   font-size: 1em;
   font-weight: 700;
@@ -148,6 +153,20 @@
   font-size: 0.7rem;
   color: var(--faint);
   text-align: center;
+}
+
+@media print {
+  .prose a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 0.85em;
+    color: var(--muted);
+  }
+
+  .prose pre.astro-code {
+    overflow: visible;
+    white-space: pre-wrap;
+    break-inside: avoid;
+  }
 }
 
 /* Copy button, added to each code block by the script in Post.astro. */
