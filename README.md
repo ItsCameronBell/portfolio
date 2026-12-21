@@ -4,7 +4,7 @@ Personal site and writing, built with [Astro](https://astro.build).
 
 ## Stack
 
-- Astro 7 (static output, view transitions)
+- Astro 7 (static output, native view transitions)
 - Content collections for posts, experience and education (`src/content`)
 - MDX, RSS, sitemap
 

@@ -40,8 +40,8 @@ Gotchas:
 - Headless Chrome inherits macOS dark mode → the site's theme script starts
   dark. Force a theme with `document.documentElement.setAttribute('data-theme',
   'light' | 'paper' | 'dark' | 'night')`.
-- Give `Page.navigate` ~1.5s to settle (view transitions + `astro:page-load`
-  scripts).
+- Give `Page.navigate` ~1.5s to settle (page scripts and the native view
+  transition).
 - Hover-only UI: dispatch real `mouseMoved` events; `:hover` state doesn't
   trigger from `Runtime.evaluate`.
 
@@ -50,6 +50,6 @@ Gotchas:
 - Home is one page, no tabs: Experience, Education, then Writing (absent
   until a post exists). `/#cv` should land on Experience.
 - Writing rows: whole row links to the post; dates sit in the shared rail.
-- CV: linked employers and university show a `↗`; the current role's length
-  is recounted in the browser (fake `Date` to check it moves).
+- CV: linked employers and university show a `↗`; a role shows only its date
+  range.
 - All four themes; `--faint` text must never sit on `--surface`.

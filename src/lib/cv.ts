@@ -23,7 +23,7 @@ function splitMonth(stamp: string): [string, string] {
 }
 
 /**
- * Renders a tenure, dropping the year off the start when both ends share one —
+ * Renders a date range, dropping the year off the start when both ends share one —
  * "Jan – Jun 2025", not "Jan 2025 – Jun 2025". An absent end reads as current.
  */
 export function formatRange(start: string, end?: string): string {

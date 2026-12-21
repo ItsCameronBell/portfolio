@@ -46,11 +46,11 @@ const shareImage = new URL('/og.png', Astro.site).href;
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
-    <!--
+    {/*
       Tints browser chrome and overscroll (Safari, and in-app browsers that
       honour it) to the page background. These defaults cover no-JS; the theme
       script below overwrites both with the chosen theme's colour.
-    -->
+    */}
     <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#0f0f0f" media="(prefers-color-scheme: dark)" />
     <script is:inline>
