@@ -9,6 +9,9 @@ const posts = defineCollection({
     date: z.coerce.date(),
     description: z.string().optional(),
     tags: z.array(z.string()).optional(),
+    // A share image under public/, e.g. "/posts/my-post.png", and what it shows.
+    image: z.string().optional(),
+    imageAlt: z.string().optional(),
   }),
 });
 

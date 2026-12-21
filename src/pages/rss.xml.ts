@@ -15,11 +15,12 @@ export async function GET(context: APIContext) {
     description: site.description,
     site: context.site,
     xmlns: { atom: 'http://www.w3.org/2005/Atom' },
-    customData: `<atom:link href="${new URL('rss.xml', context.site).href}" rel="self" type="application/rss+xml"/>`,
+    customData: `<language>en</language><atom:link href="${new URL('rss.xml', context.site).href}" rel="self" type="application/rss+xml"/>`,
     items: posts.map((post) => ({
       title: post.data.title,
       pubDate: post.data.date,
       description: post.data.description,
+      categories: post.data.tags,
       link: `/posts/${post.id}/`,
     })),
   });

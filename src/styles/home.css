@@ -33,7 +33,7 @@
 
 .entry {
   display: grid;
-  grid-template-columns: var(--rail) 1fr;
+  grid-template-columns: var(--rail) minmax(0, 1fr);
   gap: 0 1.25rem;
   align-items: baseline;
 }
@@ -55,6 +55,7 @@
   font-size: 1rem;
   line-height: 1.4;
   color: var(--text);
+  overflow-wrap: anywhere;
   transition: color 0.1s;
 }
 
@@ -64,6 +65,7 @@
   font-size: 0.825rem;
   line-height: 1.5;
   color: var(--muted);
+  overflow-wrap: anywhere;
   transition: color 0.1s;
 }
 
@@ -98,7 +100,7 @@ a.entry-detail:hover .entry-arrow { color: var(--accent); }
   .entry-list { gap: 1.1rem; }
 
   .entry {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 0.1rem 0;
   }
 

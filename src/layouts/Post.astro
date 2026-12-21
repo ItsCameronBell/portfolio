@@ -9,9 +9,11 @@ interface Props {
   date: Date;
   description?: string;
   tags?: string[];
+  image?: string;
+  imageAlt?: string;
 }
 
-const { title, date, description, tags } = Astro.props;
+const { title, date, description, tags, image, imageAlt } = Astro.props;
 const formattedDate = formatFullDate(date);
 
 const jsonLd = JSON.stringify({
@@ -21,6 +23,8 @@ const jsonLd = JSON.stringify({
   ...(description && { description }),
   datePublished: date.toISOString(),
   dateModified: date.toISOString(),
+  inLanguage: 'en',
+  ...(image && { image: new URL(image, Astro.site).href }),
   ...(tags && tags.length > 0 && { keywords: tags.join(', ') }),
   url: Astro.url.href,
   mainEntityOfPage: { '@type': 'WebPage', '@id': Astro.url.href },
@@ -32,7 +36,13 @@ const jsonLd = JSON.stringify({
 });
 ---
 
-<Layout title={`${title} — ${site.name}`} description={description} ogType="article">
+<Layout
+  title={`${title} — ${site.name}`}
+  description={description}
+  ogType="article"
+  image={image}
+  imageAlt={image ? (imageAlt ?? title) : undefined}
+>
   <Fragment slot="head">
     <meta property="article:published_time" content={date.toISOString()} />
     <script is:inline type="application/ld+json" set:html={jsonLd} />
@@ -76,21 +86,31 @@ const jsonLd = JSON.stringify({
       const button = document.createElement('button');
       button.type = 'button';
       button.textContent = 'copy';
-      button.setAttribute('aria-live', 'polite');
+      button.setAttribute('aria-label', 'Copy code');
+
+      // A live region has to exist before it changes, and not be the button whose text changes.
+      const status = document.createElement('span');
+      status.className = 'sr-only';
+      status.setAttribute('role', 'status');
 
       let reset: number | undefined;
       button.addEventListener('click', async () => {
         try {
           await navigator.clipboard.writeText(pre.querySelector('code')?.textContent ?? '');
           button.textContent = 'copied';
+          status.textContent = 'Code copied';
         } catch {
           button.textContent = 'failed';
+          status.textContent = 'Could not copy the code';
         }
         window.clearTimeout(reset);
-        reset = window.setTimeout(() => (button.textContent = 'copy'), 2000);
+        reset = window.setTimeout(() => {
+          button.textContent = 'copy';
+          status.textContent = '';
+        }, 2000);
       });
 
-      wrap.append(pre, button);
+      wrap.append(pre, button, status);
     });
   }
 
@@ -103,12 +123,22 @@ const jsonLd = JSON.stringify({
       table.replaceWith(wrap);
       wrap.append(table);
 
-      // Only a table that actually scrolls needs to be reachable from the keyboard.
-      if (wrap.scrollWidth > wrap.clientWidth) {
-        wrap.tabIndex = 0;
-        wrap.setAttribute('role', 'region');
-        wrap.setAttribute('aria-label', 'Table');
-      }
+      // Only a table that actually scrolls needs to be reachable from the keyboard,
+      // and that can change when the window is resized or turned.
+      const label = table.caption?.textContent?.trim() || 'Table';
+      const sync = () => {
+        if (wrap.scrollWidth > wrap.clientWidth) {
+          wrap.tabIndex = 0;
+          wrap.setAttribute('role', 'region');
+          wrap.setAttribute('aria-label', label);
+        } else {
+          wrap.removeAttribute('tabindex');
+          wrap.removeAttribute('role');
+          wrap.removeAttribute('aria-label');
+        }
+      };
+      new ResizeObserver(sync).observe(wrap);
+      sync();
     });
   }
 
@@ -143,6 +173,7 @@ const jsonLd = JSON.stringify({
     margin-bottom: 0.6rem;
     letter-spacing: -0.01em;
     text-wrap: balance;
+    overflow-wrap: anywhere;
   }
 
   .post-meta {
@@ -162,6 +193,7 @@ const jsonLd = JSON.stringify({
     font-family: var(--mono);
     font-size: 0.7rem;
     color: var(--faint);
+    overflow-wrap: anywhere;
   }
 
   .post-tags .tag + .tag { margin-left: 0.35rem; }
