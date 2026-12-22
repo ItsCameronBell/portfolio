@@ -33,6 +33,10 @@
   reflectCurrent();
   // The page script re-themes on a system change when nothing is saved; mirror it here.
   window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', reflectCurrent);
+  // A page restored from the back/forward cache: the page script has re-read the theme first.
+  window.addEventListener('pageshow', (event) => {
+    if (event.persisted) reflectCurrent();
+  });
 
   btn?.addEventListener('click', () => {
     const next = nextOf(currentTheme());

@@ -105,6 +105,11 @@ const shareImageAlt = imageAlt ?? `${site.name}, ${site.role}`;
         system.addEventListener('change', function () {
           if (!savedTheme()) applyTheme();
         });
+        // Back or Forward can restore a page frozen in the theme it was left in, even if the
+        // theme was changed on another page since. Re-read it.
+        window.addEventListener('pageshow', function (event) {
+          if (event.persisted) applyTheme();
+        });
       })();
     </script>
     <slot name="head" />
