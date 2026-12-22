@@ -6,9 +6,9 @@
 /*
  * One rail for every list on the page (CV ranges, writing dates), so all
  * entries start at the same x down the page. Sized to the widest thing it
- * holds: a cross-year "Sep 2024 – Mar 2025" measures 8.01rem in the mono face.
+ * holds: a cross-year "Sep 2024 – Mar 2025" measures 8.58rem in the mono face.
  */
-:root { --rail: 8.25rem; }
+:root { --rail: 8.75rem; }
 
 /* `~` rather than `+`: hoisted component <script> tags can sit between sections. */
 .main section ~ section { margin-top: 2.5rem; }
@@ -34,7 +34,8 @@
 .entry {
   display: grid;
   grid-template-columns: var(--rail) minmax(0, 1fr);
-  gap: 0 1.25rem;
+  /* Wide enough for a logo to hang between the date and the title. */
+  gap: 0 1.85rem;
   align-items: baseline;
 }
 
@@ -43,7 +44,7 @@
  */
 .entry-meta {
   font-family: var(--mono);
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   line-height: 1.4rem;
   color: var(--faint);
   white-space: nowrap;
@@ -62,7 +63,7 @@
 .entry-detail {
   display: block;
   width: fit-content;
-  font-size: 0.825rem;
+  font-size: 0.9rem;
   line-height: 1.5;
   color: var(--muted);
   overflow-wrap: anywhere;
@@ -95,8 +96,8 @@ a.entry-detail:hover .entry-arrow { color: var(--accent); }
   }
 }
 
-/* Narrow: no rail; the meta runs along one line above the entry. */
-@media (max-width: 48rem) {
+/* Narrow: no rail; the meta runs along one line above the entry, so an opened one gets the whole column. */
+@media (max-width: 64rem) {
   .entry-list { gap: 1.1rem; }
 
   .entry {

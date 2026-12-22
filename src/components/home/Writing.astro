@@ -32,16 +32,4 @@ const posts = await getSortedPosts();
   }
 
   #writing a.entry:hover .entry-title { text-decoration-color: currentColor; }
-
-  /*
-   * A rule across the column between the CV and the writing. Its gap below
-   * matches the section gap above it.
-   */
-  #writing::before {
-    content: '';
-    display: block;
-    height: 1px;
-    background: var(--border);
-    margin-bottom: 2.5rem;
-  }
 </style>
