@@ -1,0 +1,275 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { formatRange } from '../../lib/cv';
+
+interface Props {
+  entry: CollectionEntry<'experience'>;
+  /** URL of the processed logo, shown in its own colours. */
+  logo?: string;
+  /** Start opened. Only has an effect when there is something to show. */
+  open?: boolean;
+}
+
+const { entry, logo, open = false } = Astro.props;
+const { company, url, roles, start, end, logoColor } = entry.data;
+
+// With several roles each one needs its own dates and, when opened, its own heading.
+const severalRoles = roles.length > 1;
+const detailed = roles.filter((role) => role.description || role.highlights?.length || role.tech?.length);
+const host = url ? new URL(url).hostname.replace(/^www\./, '') : undefined;
+
+// Nothing to reveal means a plain row, not a control that opens onto nothing; a company with
+// only a website links its name instead.
+const expandable = detailed.length > 0;
+const linkedName = !expandable && url;
+const Item = expandable ? 'details' : 'div';
+const Head = expandable ? 'summary' : 'div';
+---
+
+<div class="entry cv-entry">
+  <span class="entry-meta">{formatRange(start, end)}</span>
+  <Item class="cv-item" open={expandable && open}>
+    <Head class="cv-head">
+      <span class="entry-title">
+        {logo ? (
+          <span
+            class:list={['cv-logo', { 'cv-mono': logoColor }]}
+            style={`--logo:url('${logo}')${logoColor ? `;--logo-color:${logoColor}` : ''}`}
+            aria-hidden="true"
+          />
+        ) : (
+          <span class="cv-logo cv-initial" aria-hidden="true">{[...company][0]}</span>
+        )}{linkedName ? (
+          <a class="cv-company" href={url} target="_blank" rel="noopener noreferrer">
+            {company}<span class="entry-arrow" aria-hidden="true">↗</span>
+          </a>
+        ) : company}{expandable && <span class="cv-chevron" aria-hidden="true" />}
+      </span>
+      {roles.map((role) => (
+        <span class="entry-detail">
+          {role.title}
+          {severalRoles && role.start && <span class="cv-role-date">{formatRange(role.start, role.end)}</span>}
+        </span>
+      ))}
+    </Head>
+    {expandable && (
+      <div class="cv-more">
+        {detailed.map((role) => (
+          <div class="cv-role">
+            {severalRoles && <h3 class="cv-role-title">{role.title}</h3>}
+            {role.description && <p class="cv-desc">{role.description}</p>}
+            {role.highlights && role.highlights.length > 0 && (
+              <ul class="cv-points">
+                {role.highlights.map((point) => <li>{point}</li>)}
+              </ul>
+            )}
+            {role.tech && role.tech.length > 0 && <p class="cv-tech">{role.tech.join(', ')}</p>}
+          </div>
+        ))}
+        {url && (
+          <a class="cv-link" href={url} target="_blank" rel="noopener noreferrer">
+            {host}<span class="entry-arrow" aria-hidden="true">↗</span>
+          </a>
+        )}
+      </div>
+    )}
+  </Item>
+</div>
+
+<style>
+  /*
+   * A mark before the company name, in the brand's own colours, as the company supplies it. Inline so the title keeps its baseline; what sits below is
+   * indented to start under the name.
+   */
+  .cv-logo {
+    display: inline-block;
+    box-sizing: border-box;
+    width: 1.25rem;
+    height: 1.25rem;
+    margin-right: 0.6rem;
+    vertical-align: -0.28em;
+    border-radius: 4px;
+    background: var(--logo) center / contain no-repeat;
+    /* A hairline on every logo, so a white-backed one reads as a tile beside a dark one. */
+    box-shadow: inset 0 0 0 1px light-dark(
+      color-mix(in srgb, var(--text) 14%, transparent),
+      color-mix(in srgb, var(--text) 26%, transparent)
+    );
+  }
+
+  /* A one-colour mark: its shape filled with the brand colour, or the text colour in the dark theme. */
+  .cv-mono {
+    background: light-dark(var(--logo-color), var(--text));
+    mask: var(--logo) center / contain no-repeat;
+    box-shadow: none;
+  }
+
+  /* Without a logo file: the initial, outlined so it reads as a mark rather than text. */
+  .cv-initial {
+    background: none;
+    border: 1.25px solid color-mix(in srgb, var(--text) 55%, transparent);
+    border-radius: 4px;
+    text-align: center;
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    font-weight: 700;
+    line-height: calc(1.25rem - 2.5px);
+    color: var(--text);
+  }
+
+  .cv-head .entry-detail { padding-left: 1.85rem; }
+
+  .cv-company:hover,
+  .cv-company:hover .entry-arrow { color: var(--accent); }
+
+  /*
+   * With the date rail beside it, the row starts in the gap, so the logo hangs
+   * there and company names share a left edge with the other sections' titles,
+   * as does what opens beneath. The row's own box includes the logo, so a focus
+   * ring surrounds it.
+   */
+  @media (min-width: 64.01rem) {
+    .cv-head { margin-left: -1.85rem; }
+    .cv-item .cv-more { padding-left: 0; }
+  }
+
+  /* The role's own dates, when a company has more than one. */
+  .cv-role-date {
+    margin-left: 0.75rem;
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--faint);
+  }
+
+  /* The summary is the row: no marker, and it answers a hover like a link does. */
+  summary.cv-head {
+    display: block;
+    width: fit-content; /* the focus ring and the click target hug the text */
+    cursor: pointer;
+    list-style: none;
+  }
+
+  summary.cv-head::-webkit-details-marker { display: none; }
+
+  summary.cv-head:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+    border-radius: 2px;
+  }
+
+  summary.cv-head:hover .entry-title,
+  summary.cv-head:hover .cv-chevron,
+  summary.cv-head:focus-visible .cv-chevron { color: var(--accent); }
+
+  /* A small caret that turns over when the entry opens. */
+  .cv-chevron {
+    display: inline-block;
+    width: 0.4em;
+    height: 0.4em;
+    margin-left: 0.6rem;
+    vertical-align: 0.15em;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: rotate(45deg);
+    color: var(--faint);
+    transition: transform 0.15s, color 0.1s;
+  }
+
+  .cv-item[open] .cv-chevron {
+    transform: translateY(0.2em) rotate(225deg);
+  }
+
+  .cv-more { padding: 0.75rem 0 0.5rem 1.85rem; }
+
+  .cv-role + .cv-role { margin-top: 1.1rem; }
+
+  .cv-role-title {
+    font-size: 0.825rem;
+    font-weight: 700;
+    line-height: 1.5;
+    color: var(--text);
+  }
+
+  .cv-desc {
+    max-width: 36rem;
+    font-size: 0.9rem;
+    line-height: 1.65;
+    color: var(--muted);
+    text-wrap: pretty;
+  }
+
+  .cv-points {
+    max-width: 36rem;
+    margin-top: 0.5rem;
+    padding-left: 1.1rem;
+    font-size: 0.9rem;
+    line-height: 1.65;
+    color: var(--muted);
+    text-wrap: pretty;
+  }
+
+  .cv-points li + li { margin-top: 0.25rem; }
+
+  .cv-tech {
+    margin-top: 0.5rem;
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    line-height: 1.6;
+    color: var(--faint);
+  }
+
+  .cv-link {
+    display: block;
+    width: fit-content;
+    margin-top: 0.9rem;
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--faint);
+    transition: color 0.1s;
+  }
+
+  .cv-link:hover,
+  .cv-link:hover .entry-arrow { color: var(--accent); }
+
+  @media (pointer: coarse) {
+    summary.cv-head {
+      padding-block: 0.5rem;
+      margin-block: -0.5rem;
+    }
+
+    .cv-link {
+      padding-block: 0.75rem;
+      margin-block: -0.75rem 0;
+    }
+  }
+
+  /* On paper everything is shown, not only the entries left open. */
+  @media print {
+    .cv-item::details-content { content-visibility: visible; }
+    .cv-chevron { display: none; }
+    /* Backgrounds are dropped from print by default, and the logos are backgrounds. */
+    .cv-logo {
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+  }
+
+  /* Forced colours replace the fill that a one-colour mark is cut from; use the system text colour. */
+  @media (forced-colors: active) {
+    .cv-mono { background: CanvasText; }
+  }
+</style>
+
+<script>
+  // Browsers without ::details-content (Firefox, Safari) print closed entries collapsed.
+  // Open them for the print and put them back afterwards.
+  let closed: HTMLDetailsElement[] = [];
+  window.addEventListener('beforeprint', () => {
+    closed = [...document.querySelectorAll<HTMLDetailsElement>('details.cv-item:not([open])')];
+    closed.forEach((item) => (item.open = true));
+  });
+  window.addEventListener('afterprint', () => {
+    closed.forEach((item) => (item.open = false));
+    closed = [];
+  });
+</script>

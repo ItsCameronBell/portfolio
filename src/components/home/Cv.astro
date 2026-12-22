@@ -1,8 +1,22 @@
 ---
-import { getSortedExperience, getSortedEducation, formatRange } from '../../lib/cv';
+import { getImage } from 'astro:assets';
+import ExperienceEntry from './ExperienceEntry.astro';
+import { getSortedExperience, getSortedEducation } from '../../lib/cv';
 
 const experience = await getSortedExperience();
 const education = await getSortedEducation();
+
+// Logos keep their own colours. Vectors are served as they are; bitmaps are
+// resized and converted to webp.
+const logos = await Promise.all(
+  experience.map(async (exp) =>
+    exp.data.logo
+      ? exp.data.logo.format === 'svg'
+        ? (await getImage({ src: exp.data.logo, format: 'svg' })).src
+        : (await getImage({ src: exp.data.logo, width: Math.min(120, exp.data.logo.width), format: 'webp', quality: 100 })).src
+      : undefined,
+  ),
+);
 ---
 
 {/* id="cv" keeps links from the old two-tab page (/#cv) landing here. */}
@@ -10,22 +24,8 @@ const education = await getSortedEducation();
   <section id="cv">
     <h2 class="section-head">Experience</h2>
     <div class="entry-list">
-      {experience.map((exp) => (
-        <div class="entry">
-          <span class="entry-meta">{formatRange(exp.data.start, exp.data.end)}</span>
-          <div>
-            {exp.data.url ? (
-              <a class="entry-title" href={exp.data.url} target="_blank" rel="noopener noreferrer">
-                {exp.data.company}<span class="entry-arrow" aria-hidden="true">↗</span>
-              </a>
-            ) : (
-              <span class="entry-title">{exp.data.company}</span>
-            )}
-            {exp.data.roles.map((role) => (
-              <span class="entry-detail">{role.title}</span>
-            ))}
-          </div>
-        </div>
+      {experience.map((exp, i) => (
+        <ExperienceEntry entry={exp} logo={logos[i]} />
       ))}
     </div>
   </section>
